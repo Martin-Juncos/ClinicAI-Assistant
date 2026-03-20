@@ -16,23 +16,21 @@ export function ChatExperience() {
   } = useChatSession();
 
   return (
-    <div className="flex w-full flex-col gap-5">
+    <div className="flex h-[calc(100dvh-130px)] w-full min-h-0 flex-col gap-5 overflow-hidden">
       <ChatHeader />
 
-      <div className="grid flex-1 gap-5 xl:grid-cols-[1.1fr_0.9fr]">
-        <div className="flex min-h-[70vh] flex-col gap-5">
+      <div className="grid min-h-0 flex-1 gap-5 xl:grid-cols-[1.1fr_0.9fr]">
+        <div className="flex min-h-0 flex-col gap-4 overflow-hidden">
           <MessageList
             messages={messages}
             isAsking={isAsking}
             isBootstrapping={isBootstrapping}
           />
 
-          <div className="sticky bottom-4 z-10">
-            <ChatComposer onSubmit={submitQuestion} disabled={isAsking} />
-          </div>
+          <ChatComposer onSubmit={submitQuestion} disabled={isAsking} />
         </div>
 
-        <div className="flex flex-col gap-5">
+        <div className="flex min-h-0 flex-col gap-5 overflow-y-auto pr-1">
           {error ? (
             <SurfaceCard className="border-rose-400/30 bg-rose-400/10 p-4">
               <div className="flex items-start justify-between gap-4">
@@ -65,10 +63,10 @@ export function ChatExperience() {
               Respuestas seguras y acotadas al contenido oficial
             </h2>
             <ul className="mt-4 space-y-3 text-sm leading-6 text-slate-300">
-              <li>Horarios, ubicación, especialidades y coberturas.</li>
+              <li>Horarios, ubicacion, especialidades y coberturas.</li>
               <li>Procedimientos generales para solicitar turnos.</li>
-              <li>Preguntas frecuentes documentadas por la institución.</li>
-              <li>Derivación a contacto oficial cuando falta evidencia suficiente.</li>
+              <li>Preguntas frecuentes documentadas por la institucion.</li>
+              <li>Derivacion a contacto oficial cuando falta evidencia suficiente.</li>
             </ul>
           </SurfaceCard>
         </div>
