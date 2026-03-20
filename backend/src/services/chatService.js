@@ -9,6 +9,7 @@ import {
   upsertSession,
 } from "../repositories/chatRepository.js";
 import { findRelevantChunks } from "../repositories/retrievalRepository.js";
+import { getSmallTalkReply } from "../utils/conversationIntents.js";
 import { generateEmbedding } from "./embeddingService.js";
 import { generateAnswer } from "./responseGenerationService.js";
 
@@ -29,6 +30,25 @@ export async function askQuestion({ sessionId, question, clientContext = {} }) {
     role: "user",
     content: question,
   });
+
+  const smallTalkReply = getSmallTalkReply(question);
+
+  if (smallTalkReply) {
+    await createMessage({
+      sessionId,
+      role: "assistant",
+      content: smallTalkReply,
+      fallbackUsed: false,
+      sources: [],
+    });
+
+    return {
+      sessionId,
+      answer: smallTalkReply,
+      fallbackUsed: false,
+      sources: [],
+    };
+  }
 
   const embedding = await generateEmbedding(question);
   const retrievedChunks = await findRelevantChunks(embedding, {
