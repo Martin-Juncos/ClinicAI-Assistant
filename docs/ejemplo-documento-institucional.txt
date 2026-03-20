@@ -1,0 +1,31 @@
+ClinicAI Assistant - Documento semilla de ejemplo
+
+Este archivo existe solo para pruebas iniciales del MVP.
+No representa información real de una institución específica.
+
+Horarios de atención:
+- Lunes a viernes de 8:00 a 20:00.
+- Sábados de 8:00 a 13:00.
+
+Ubicación:
+- Avenida Central 1234, Ciudad.
+
+Canales de contacto:
+- Teléfono: (000) 1234-5678
+- Email: informes@clinica-demo.local
+
+Especialidades:
+- Clínica médica
+- Pediatría
+- Cardiología
+- Diagnóstico por imágenes
+
+Turnos:
+- Los turnos se solicitan por teléfono o de manera presencial.
+- El sistema actual no gestiona agenda online en tiempo real.
+
+Coberturas:
+- La cobertura médica debe confirmarse al momento de solicitar el turno.
+
+Preparación para estudios:
+- La preparación depende del estudio indicado y debe verificarse con la clínica.
